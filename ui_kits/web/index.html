@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Therapist Resources · UI Kit</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { font-family: var(--tr-font-sans); color: var(--tr-text-deep); background: var(--tr-page); -webkit-font-smoothing: antialiased; }
+
+  /* Page chrome */
+  .signature-bar { height: 4px; background: var(--tr-gradient-sig); }
+
+  /* Header */
+  header.site {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245,248,249,0.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--tr-divider);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 36px; }
+  nav.primary { display: flex; gap: 28px; }
+  nav.primary a {
+    font-size: 14px; font-weight: 500; color: var(--tr-text-deep);
+    text-decoration: none; transition: color var(--tr-dur-base) var(--tr-ease);
+  }
+  nav.primary a:hover { color: var(--tr-deep-teal); }
+  nav.primary a.active { color: var(--tr-deep-teal); font-weight: 600; }
+
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+
+  /* Buttons */
+  .btn {
+    font-family: var(--tr-font-sans); font-weight: 600; font-size: 14px;
+    padding: 10px 22px; border-radius: 8px; border: 2px solid transparent;
+    cursor: pointer; transition: all var(--tr-dur-base) var(--tr-ease);
+    display: inline-flex; align-items: center; gap: 8px; line-height: 1.2;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--tr-deep-teal); color: #fff; box-shadow: var(--tr-shadow-button); border-color: var(--tr-deep-teal); }
+  .btn-primary:hover { background: var(--tr-deep-teal-700); border-color: var(--tr-deep-teal-700); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,77,92,0.4); }
+  .btn-primary:active { transform: translateY(1px); box-shadow: var(--tr-shadow-press); }
+  .btn-outline { background: transparent; color: var(--tr-deep-teal); border-color: var(--tr-deep-teal); padding: 8px 20px; }
+  .btn-outline:hover { background: var(--tr-deep-teal); color: #fff; transform: translateY(-2px); }
+  .btn-pill { border-radius: 999px; }
+
+  /* Hero */
+  .hero {
+    position: relative; padding: 80px 48px 64px;
+    background: linear-gradient(135deg, rgba(126,200,217,0.30) 0%, rgba(184,169,201,0.30) 100%), var(--tr-page);
+    overflow: hidden;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tr-text-muted); margin-bottom: 14px; }
+  .hero h1 {
+    font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+    color: var(--tr-deep-teal); margin-bottom: 18px; text-wrap: pretty;
+  }
+  .hero p.lead { font-size: 18px; line-height: 1.6; color: var(--tr-text-deep); margin-bottom: 28px; max-width: 540px; }
+  .hero-actions { display: flex; gap: 12px; }
+  .hero-card {
+    background: rgba(255,255,255,0.70); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.30); border-radius: 16px;
+    padding: 28px; box-shadow: var(--tr-shadow-soft); position: relative; overflow: hidden;
+  }
+  .hero-card::before { content:''; position:absolute; inset:0 0 auto 0; height: 4px; background: var(--tr-gradient-sig); }
+  .hero-card .num { font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tr-text-muted); }
+  .hero-card h3 { font-size: 22px; font-weight: 700; color: var(--tr-deep-teal); margin: 8px 0 14px; }
+  .hero-card .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  }
+  .pill.green { background: var(--tr-success); color: #fff; }
+  .pill.outline { border: 1.5px solid var(--tr-rich-purple); color: var(--tr-rich-purple); }
+  .pill.teal { background: var(--tr-deep-teal); color: #fff; }
+  .hero-card p { font-size: 14px; color: var(--tr-text-muted); line-height: 1.6; }
+
+  /* Section */
+  section { padding: 64px 48px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 40px; gap: 24px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 32px; font-weight: 700; color: var(--tr-deep-teal); letter-spacing: -0.01em; line-height: 1.2; }
+  .section-head p { color: var(--tr-text-muted); font-size: 16px; max-width: 520px; line-height: 1.6; }
+
+  /* Course grid */
+  .course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .course-card {
+    background: #fff; border-radius: 16px; padding: 28px;
+    border: 1px solid rgba(27,77,92,0.10);
+    box-shadow: var(--tr-shadow-soft);
+    transition: transform var(--tr-dur-base) var(--tr-ease), box-shadow var(--tr-dur-base) var(--tr-ease);
+    cursor: pointer; display: flex; flex-direction: column; gap: 14px;
+  }
+  .course-card:hover { transform: translateY(-4px); box-shadow: var(--tr-shadow-elevated); }
+  .course-card.teal     { border-left: 4px solid var(--tr-deep-teal); }
+  .course-card.purple   { border-left: 4px solid var(--tr-rich-purple); }
+  .course-card.aqua     { border-left: 4px solid var(--tr-light-aqua); }
+  .course-card.lavender { border-left: 4px solid var(--tr-soft-lavender); }
+  .course-card .course-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; flex-shrink: 0;
+  }
+  .cn-teal     { background: var(--tr-deep-teal); color: #fff; }
+  .cn-purple   { background: var(--tr-rich-purple); color: #fff; }
+  .cn-aqua     { background: var(--tr-light-aqua); color: var(--tr-text-deep); }
+  .cn-lavender { background: var(--tr-soft-lavender); color: var(--tr-text-deep); }
+  .course-row { display: flex; align-items: center; gap: 16px; }
+  .course-row .meta { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tr-text-muted); }
+  .course-row h3 { font-size: 22px; font-weight: 700; color: var(--tr-text-deep); margin-top: 2px; }
+  .course-card p { font-size: 14px; color: var(--tr-text-muted); line-height: 1.55; }
+  .course-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 12px; color: var(--tr-text-muted); }
+
+  /* Workflow row */
+  .workflow { display: flex; gap: 0; align-items: stretch; }
+  .step {
+    flex: 1; background: #fff; border-radius: 16px; padding: 22px 16px; text-align: center;
+    border: 1px solid rgba(27,77,92,0.10); box-shadow: var(--tr-shadow-soft);
+    transition: transform var(--tr-dur-base) var(--tr-ease);
+  }
+  .step:hover { transform: translateY(-4px); box-shadow: var(--tr-shadow-elevated); }
+  .step .num { font-size: 26px; font-weight: 700; }
+  .step .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--tr-text-muted); margin: 4px 0; }
+  .step h4 { font-size: 14px; font-weight: 600; color: var(--tr-text-deep); margin-bottom: 4px; }
+  .step p { font-size: 12px; color: var(--tr-text-muted); }
+  .arrow { display: flex; align-items: center; padding: 0 8px; color: var(--tr-light-aqua); font-size: 18px; }
+
+  /* Callout band */
+  .band-teal {
+    background: var(--tr-deep-teal); color: #fff;
+    border-radius: 24px;
+    padding: 48px;
+    display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;
+  }
+  .band-teal h2 { font-size: 30px; color: #fff; line-height: 1.2; max-width: 640px; }
+  .band-teal p { color: rgba(255,255,255,0.85); margin-top: 10px; max-width: 540px; line-height: 1.6; }
+  .band-teal .btn-primary { background: #fff; color: var(--tr-deep-teal); border-color: #fff; }
+  .band-teal .btn-primary:hover { background: var(--tr-glass); border-color: var(--tr-glass); color: var(--tr-deep-teal); }
+
+  /* Pricing card */
+  .pricing { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  .price-card {
+    background: #fff; border-radius: 16px; padding: 32px;
+    border: 1px solid rgba(27,77,92,0.10); box-shadow: var(--tr-shadow-soft);
+  }
+  .price-card.feature { background: var(--tr-card); border-left: 4px solid var(--tr-deep-teal); }
+  .price-card h3 { font-size: 22px; font-weight: 700; color: var(--tr-deep-teal); margin-bottom: 14px; }
+  .check-list { list-style: none; }
+  .check-list li { position: relative; padding-left: 26px; margin-bottom: 10px; font-size: 14px; line-height: 1.5; }
+  .check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--tr-success); font-weight: bold; }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed var(--tr-divider); }
+  .price-row:last-of-type { border: none; }
+  .price-row .lbl { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tr-text-muted); }
+  .price-row .val { font-weight: 700; color: var(--tr-deep-teal); font-size: 18px; font-family: var(--tr-font-mono); }
+  .price-row .val.purple { color: var(--tr-rich-purple); }
+
+  /* Footer */
+  footer.site {
+    padding: 48px; background: #fff; border-top: 1px solid var(--tr-divider);
+    color: var(--tr-text-muted); font-size: 13px; line-height: 1.7;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; }
+  .footer-inner h5 { font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tr-deep-teal); font-weight: 600; margin-bottom: 12px; }
+  .footer-inner a { display: block; color: var(--tr-text-muted); text-decoration: none; padding: 4px 0; transition: color var(--tr-dur-base) var(--tr-ease); }
+  .footer-inner a:hover { color: var(--tr-deep-teal); }
+  .footer-brand img { height: 44px; margin-bottom: 12px; }
+  .footer-disclaimer {
+    max-width: 1200px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid var(--tr-divider);
+    font-size: 11px; color: var(--tr-text-muted); line-height: 1.7;
+  }
+
+  /* Toast (interactive) */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--tr-deep-teal); color: #fff;
+    padding: 14px 20px; border-radius: 12px;
+    box-shadow: var(--tr-shadow-elevated);
+    font-size: 14px; font-weight: 500;
+    transform: translateY(100px); opacity: 0;
+    transition: all var(--tr-dur-slow) var(--tr-ease);
+    z-index: 100;
+  }
+  .toast.visible { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .course-grid, .pricing, .footer-inner { grid-template-columns: 1fr; }
+    .workflow { flex-direction: column; gap: 12px; }
+    .arrow { transform: rotate(90deg); padding: 4px 0; }
+    .band-teal { grid-template-columns: 1fr; }
+    section, header.site, .hero, footer.site { padding-left: 24px; padding-right: 24px; }
+    .hero h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body data-screen-label="Therapist Resources home">
+  <div class="signature-bar"></div>
+
+  <header class="site">
+    <div class="brand">
+      <img src="../../assets/logo-rectangle.png" alt="Therapist Resources">
+    </div>
+    <nav class="primary">
+      <a href="#" class="active">Courses</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Resources</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-outline">Sign in</button>
+      <button class="btn btn-primary" onclick="showToast('Heading to enrollment')">Enroll</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Write it Right · 4-course series</div>
+        <h1>Audit-ready clinical documentation, written by a therapist who sat in your chair.</h1>
+        <p class="lead">Most therapists I talk to have more ideas than time. Documentation does not have to be the thing that costs you Sunday afternoon. Four standalone courses cover every stage of the workflow, from intake to discharge.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-pill">Start with SOAP Notes</button>
+          <button class="btn btn-outline btn-pill">See the full series</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="num">Course 3 · Live now</div>
+        <h3>SOAP Notes</h3>
+        <div class="pills">
+          <span class="pill green">$37</span>
+          <span class="pill outline">Self-paced</span>
+          <span class="pill teal">Workbook included</span>
+        </div>
+        <p>The S/O/I/A/P framework, what belongs in each section, and how to keep the golden thread visible from diagnosis to progress note. Includes practice scenarios and AI prompts for documentation support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <h2>The clinical workflow</h2>
+        </div>
+        <p>Each course maps to a stage of the documentation lifecycle. Take them in any order, or build through the full toolkit from intake to discharge.</p>
+      </div>
+      <div class="workflow">
+        <div class="step"><div class="num" style="color:var(--tr-deep-teal);">C1</div><div class="lbl">Intake</div><h4>Diagnostic Assessment</h4><p>Initial evaluation, diagnosis, formulation</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="num" style="color:var(--tr-rich-purple);">C2</div><div class="lbl">Treatment</div><h4>Treatment Planning</h4><p>Measurable goals, interventions</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="num" style="color:#5BAEC0;">C3</div><div class="lbl">Ongoing</div><h4>SOAP Notes</h4><p>Progress notes, every session</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="num" style="color:#9B89B0;">C4</div><div class="lbl">Closing</div><h4>Consults &amp; Discharges</h4><p>Summaries, closing docs</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--tr-wash);">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <h2>The series at a glance</h2>
+        </div>
+        <p>Four standalone courses that share a single principle: documentation is a coherent story connecting presenting problem to discharge.</p>
+      </div>
+      <div class="course-grid">
+        <article class="course-card teal">
+          <div class="course-row">
+            <div class="course-num cn-teal">C1</div>
+            <div><div class="meta">Course 1</div><h3>Diagnostic Assessment</h3></div>
+          </div>
+          <p>The documentation workflow starts here. Initial evaluation, diagnosis selection, and clinical formulation that holds up under review.</p>
+          <div class="course-foot"><span class="pill outline">Coming Soon</span><span>da.therapistresources.com</span></div>
+        </article>
+        <article class="course-card purple">
+          <div class="course-row">
+            <div class="course-num cn-purple">C2</div>
+            <div><div class="meta">Course 2</div><h3>Treatment Planning</h3></div>
+          </div>
+          <p>Measurable goals, clinical interventions, and medical necessity built right from session one. Includes a clinical verb bank.</p>
+          <div class="course-foot"><span class="pill outline">Coming Soon</span><span>tp.therapistresources.com</span></div>
+        </article>
+        <article class="course-card aqua">
+          <div class="course-row">
+            <div class="course-num cn-aqua">C3</div>
+            <div><div class="meta">Course 3</div><h3>SOAP Notes</h3></div>
+          </div>
+          <p>Audit-ready progress notes using S/O/I/A/P. The golden thread, session by session. Workbook plus AI prompts included.</p>
+          <div class="course-foot"><span class="pill green">Live · $37</span><span>soap.therapistresources.com</span></div>
+        </article>
+        <article class="course-card lavender">
+          <div class="course-row">
+            <div class="course-num cn-lavender">C4</div>
+            <div><div class="meta">Course 4</div><h3>Consults &amp; Discharges</h3></div>
+          </div>
+          <p>Close cases and consult confidently. Consultation write-ups, treatment summaries, discharge documentation in one place.</p>
+          <div class="course-foot"><span class="pill outline">Coming Soon</span><span>discharge.therapistresources.com</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <h2>Enroll in SOAP Notes</h2>
+        </div>
+        <p>Self-paced. Lifetime access. The coupon below stacks with the course price.</p>
+      </div>
+      <div class="pricing">
+        <div class="price-card feature">
+          <h3>What you get</h3>
+          <ul class="check-list">
+            <li>The S/O/I/A/P framework and what belongs in each section</li>
+            <li>Medical necessity: how to demonstrate it in every note</li>
+            <li>The golden thread connecting diagnosis to treatment to progress</li>
+            <li>Common audit flags and how to avoid them</li>
+            <li>Practice scenarios with model notes</li>
+            <li>Fillable workbook for real-case practice</li>
+            <li>Bonus: AI prompts for documentation support</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-row"><span class="lbl">Price</span><span class="val">$37</span></div>
+          <div class="price-row"><span class="lbl">Coupon (50% off)</span><span class="val purple">THERAPIST50</span></div>
+          <div class="price-row"><span class="lbl">Format</span><span class="val" style="font-size:14px;">Self-paced</span></div>
+          <div class="price-row"><span class="lbl">Access</span><span class="val" style="font-size:14px;">Lifetime</span></div>
+          <button class="btn btn-primary btn-pill" style="width:100%; justify-content:center; margin-top:18px;" onclick="showToast('Enrollment confirmed (demo)')">Enroll for $37</button>
+          <button class="btn btn-outline btn-pill" style="width:100%; justify-content:center; margin-top:10px;">Apply coupon</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="band-teal">
+        <div>
+          <h2>Standardize note-writing across your team.</h2>
+          <p>For practice owners and supervisors: assign the courses individually or use the full series as a documentation onboarding curriculum. Reduce supervision time spent on the basics so it can land on the work that actually needs you.</p>
+        </div>
+        <button class="btn btn-primary btn-pill">Talk to us</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logo-rectangle.png" alt="Therapist Resources">
+        <p>Smart tools for modern therapists. By Rindie Eagle, MA, LPCC.</p>
+      </div>
+      <div>
+        <h5>Courses</h5>
+        <a href="#">Diagnostic Assessment</a>
+        <a href="#">Treatment Planning</a>
+        <a href="#">SOAP Notes</a>
+        <a href="#">Discharges</a>
+      </div>
+      <div>
+        <h5>Resources</h5>
+        <a href="#">Newsletter</a>
+        <a href="#">Free guides</a>
+        <a href="#">For supervisors</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      Therapist Resources by Rindie Eagle, MA, LPCC · therapistresources.com · v2.0 · April 2026<br>
+      Therapist Resources provides educational content only, not medical advice. This material is not a substitute for professional help. No provider-client relationship is created through use of these materials. Consult a healthcare provider for medical concerns. In emergencies, call 911.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('visible');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => t.classList.remove('visible'), 2400);
+    }
+  </script>
+</body>
+</html>

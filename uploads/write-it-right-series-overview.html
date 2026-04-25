@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write it Right: The Complete Clinical Documentation Toolkit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f5f8f9;
+            --bg-wash: #e8f4f7;
+            --bg-card: #dceef3;
+            --deep-teal: #1B4D5C;
+            --rich-purple: #7B6BA3;
+            --light-aqua: #7EC8D9;
+            --soft-lavender: #B8A9C9;
+            --success-green: #2ebdaa;
+            --text-deep: #1A202C;
+            --muted-text: #718096;
+            --gradient-sig: linear-gradient(90deg, #1B4D5C, #7B6BA3, #7EC8D9);
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --border-radius: 16px;
+            --shadow-soft: 0 8px 32px rgba(27, 77, 92, 0.08);
+            --shadow-elevated: 0 12px 48px rgba(27, 77, 92, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-page);
+            color: var(--text-deep);
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            line-height: 1.6;
+        }
+
+        .signature-bar {
+            height: 4px; width: 100%;
+            background: var(--gradient-sig);
+            flex-shrink: 0;
+        }
+
+        .progress-container {
+            height: 4px; background: var(--bg-wash); width: 100%; flex-shrink: 0;
+        }
+        .progress-bar {
+            height: 100%; background: var(--deep-teal); width: 0%;
+            transition: width 0.4s ease-out;
+            box-shadow: 0 0 10px rgba(27, 77, 92, 0.35);
+        }
+
+        /* Home Button FAB */
+        .home-fab {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(27, 77, 92, 0.2);
+            color: var(--deep-teal);
+            width: 52px; height: 52px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 100;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 0; pointer-events: none;
+            transform: scale(0.8) translateY(-10px);
+            box-shadow: 0 4px 12px rgba(27, 77, 92, 0.1);
+        }
+        .home-fab.visible { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
+        .home-fab:hover {
+            background: var(--deep-teal); color: white;
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 6px 16px rgba(27, 77, 92, 0.3);
+            border-color: var(--deep-teal);
+        }
+        .home-fab:active { transform: scale(0.95); }
+
+        .slides-container { flex-grow: 1; position: relative; overflow: hidden; }
+
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            padding: 3rem 5rem;
+            opacity: 0; transform: translateX(50px);
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none; display: flex; flex-direction: column;
+            visibility: hidden;
+        }
+        .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; visibility: visible; }
+
+        h1, h2, h3, h4 { font-weight: 600; color: var(--text-deep); }
+
+        .slide-header {
+            margin-bottom: 2rem; font-size: 2.4rem;
+            border-bottom: 2px solid var(--bg-wash);
+            padding-bottom: 1rem;
+            color: var(--text-deep);
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 2rem; position: relative;
+            border: 1px solid rgba(27, 77, 92, 0.1);
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+
+        .card.with-bar::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 4px; background: var(--gradient-sig);
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+        }
+
+        .card.teal-accent    { border-left: 4px solid var(--deep-teal); }
+        .card.purple-accent  { border-left: 4px solid var(--rich-purple); }
+        .card.aqua-accent    { border-left: 4px solid var(--light-aqua); }
+        .card.lavender-accent { border-left: 4px solid var(--soft-lavender); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; flex-grow: 1; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+
+        /* Cascading entrance animations */
+        .slide .content-scroll > div,
+        .slide .content-scroll > p,
+        .slide .content-scroll > h2 {
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .slide.active .content-scroll > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.10s; }
+        .slide.active .content-scroll > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.20s; }
+        .slide.active .content-scroll > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.30s; }
+        .slide.active .content-scroll > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.40s; }
+        .slide.active .content-scroll > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.50s; }
+
+        .slide .grid-2 > * {
+            opacity: 0; transform: scale(0.95);
+            transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .slide.active .grid-2 > *:nth-child(1) { opacity: 1; transform: scale(1); transition-delay: 0.2s; }
+        .slide.active .grid-2 > *:nth-child(2) { opacity: 1; transform: scale(1); transition-delay: 0.3s; }
+        .slide.active .grid-2 > *:nth-child(3) { opacity: 1; transform: scale(1); transition-delay: 0.4s; }
+        .slide.active .grid-2 > *:nth-child(4) { opacity: 1; transform: scale(1); transition-delay: 0.5s; }
+
+        /* Callouts */
+        .callout-teal {
+            background-color: rgba(27, 77, 92, 0.07);
+            border-left: 4px solid var(--deep-teal);
+            padding: 1.5rem; border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 1.5rem 0;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease;
+        }
+        .callout-teal:hover { transform: translateX(4px); background-color: rgba(27, 77, 92, 0.11); }
+        .callout-teal h4 { color: var(--deep-teal); margin-bottom: 0.5rem; }
+
+        .callout-purple {
+            background-color: rgba(123, 107, 163, 0.09);
+            border-left: 4px solid var(--rich-purple);
+            padding: 1.5rem; border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 1.5rem 0;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease;
+        }
+        .callout-purple:hover { transform: translateX(4px); background-color: rgba(123, 107, 163, 0.14); }
+        .callout-purple h4 { color: var(--rich-purple); margin-bottom: 0.5rem; }
+
+        /* Highlight text */
+        .hl-teal   { color: var(--deep-teal); font-weight: 700; }
+        .hl-purple { color: var(--rich-purple); font-weight: 700; }
+        .hl-success { color: var(--success-green); font-weight: 700; border-bottom: 2px dashed var(--success-green); padding-bottom: 2px; }
+
+        /* Badges */
+        .badge {
+            display: inline-block; font-weight: 700;
+            padding: 0.25rem 0.85rem; border-radius: 20px; font-size: 0.8rem;
+        }
+        .badge-teal    { background: var(--deep-teal); color: #fff; box-shadow: 0 4px 10px rgba(27,77,92,0.3); }
+        .badge-purple  { background: var(--rich-purple); color: #fff; box-shadow: 0 4px 10px rgba(123,107,163,0.3); }
+        .badge-green   { background: var(--success-green); color: #fff; box-shadow: 0 4px 10px rgba(46,189,170,0.3); }
+        .badge-outline { background: transparent; border: 1.5px solid var(--rich-purple); color: var(--rich-purple); }
+
+        /* Nav */
+        .nav-controls {
+            padding: 1.5rem 5rem; display: flex; justify-content: space-between;
+            align-items: center; background-color: rgba(245, 248, 249, 0.95);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(27, 77, 92, 0.12); z-index: 10;
+            box-shadow: 0 -4px 20px rgba(27, 77, 92, 0.04);
+        }
+
+        .btn {
+            background-color: transparent; color: var(--deep-teal);
+            border: 2px solid var(--deep-teal);
+            padding: 0.75rem 2.5rem; border-radius: 30px;
+            font-family: var(--font-family); font-weight: 600; font-size: 1rem;
+            cursor: pointer; transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1); outline: none;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .btn:hover:not(:disabled) {
+            background-color: var(--deep-teal); color: #fff;
+            transform: translateY(-2px); box-shadow: 0 6px 14px rgba(27, 77, 92, 0.25);
+        }
+        .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-primary { background-color: var(--deep-teal); color: #fff; box-shadow: 0 4px 10px rgba(27, 77, 92, 0.2); }
+        .btn-primary:hover:not(:disabled) { background-color: #153e4a; border-color: #153e4a; box-shadow: 0 8px 18px rgba(27, 77, 92, 0.4); }
+
+        .counter { color: var(--deep-teal); font-weight: 600; font-size: 1.1rem; letter-spacing: 1px; }
+
+        /* Lists */
+        ul.styled-list { list-style: none; margin-top: 0.75rem; }
+        ul.styled-list li { position: relative; padding-left: 1.75rem; margin-bottom: 0.9rem; }
+        ul.styled-list li::before { content: '→'; color: var(--deep-teal); position: absolute; left: 0; font-weight: bold; }
+        ul.check-list  li::before { content: '✓'; color: var(--success-green); }
+        ul.purple-list li::before { content: '→'; color: var(--rich-purple); }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto; border-radius: 8px;
+            border: 1px solid var(--bg-wash);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            background: rgba(255,255,255,0.5);
+        }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; }
+        th, td { text-align: left; padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--bg-wash); }
+        th { background: rgba(232,244,247,0.9); color: var(--deep-teal); font-weight: 600; white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        tr { transition: background-color 0.2s ease; }
+        tr:hover td { background-color: rgba(27, 77, 92, 0.03); }
+
+        /* Title slide */
+        .title-slide { justify-content: center; align-items: center; text-align: center; }
+        .title-slide h1 { font-size: 3.5rem; margin-bottom: 1rem; max-width: 860px; line-height: 1.15; letter-spacing: -0.02em; color: var(--deep-teal); }
+        .title-slide p.subtitle { font-size: 1.5rem; color: var(--rich-purple); margin-bottom: 2.5rem; }
+
+        /* Scrollable content */
+        .content-scroll { overflow-y: auto; overflow-x: hidden; flex-grow: 1; padding-right: 1.5rem; padding-bottom: 1rem; scroll-behavior: smooth; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-wash); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--light-aqua); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--deep-teal); }
+
+        /* Course number circles */
+        .course-num {
+            width: 48px; height: 48px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+        }
+        .cn-teal     { background: var(--deep-teal); color: #fff; }
+        .cn-purple   { background: var(--rich-purple); color: #fff; }
+        .cn-aqua     { background: var(--light-aqua); color: var(--text-deep); }
+        .cn-lavender { background: var(--soft-lavender); color: var(--text-deep); }
+
+        /* Workflow flex row */
+        .workflow-row {
+            display: flex; align-items: stretch; gap: 0; justify-content: center;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .workflow-step {
+            flex: 1; background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem 1rem; text-align: center;
+            border: 1px solid rgba(27, 77, 92, 0.1);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+        }
+        .workflow-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-elevated); }
+        .workflow-step .step-num { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .workflow-step .step-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted-text); margin-bottom: 0.4rem; }
+        .workflow-step h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .workflow-step p { font-size: 0.82rem; color: var(--muted-text); }
+
+        .workflow-arrow {
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; color: var(--light-aqua); padding: 0 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .slide { padding: 3rem; }
+            .nav-controls { padding: 1.5rem 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 4.5rem 1.5rem 1.5rem; }
+            .slide-header { font-size: 2rem; margin-bottom: 1.5rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 1.5rem; }
+            .workflow-row { flex-direction: column; gap: 0.75rem; }
+            .workflow-arrow { transform: rotate(90deg); }
+            .nav-controls { padding: 1rem 1.5rem; }
+            .btn { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+            .card { padding: 1.5rem; }
+            .title-slide h1 { font-size: 2.2rem; }
+            .title-slide p.subtitle { font-size: 1.2rem; margin-bottom: 1.5rem; }
+            .home-fab { top: 1rem; right: 1rem; width: 44px; height: 44px; }
+            th, td { padding: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .btn { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            .counter { font-size: 0.95rem; }
+            .slide-header { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="signature-bar"></div>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <button class="home-fab" id="homeFab" onclick="changeSlideTo(0)" aria-label="Home" title="Return to Home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </button>
+
+    <div class="slides-container" id="slidesContainer">
+
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide active">
+            <span class="badge badge-teal" style="margin-bottom: 1rem;">4-Course Series</span>
+            <h1>Write it Right</h1>
+            <p class="subtitle">The Complete Clinical Documentation Toolkit</p>
+            <div class="card with-bar" style="max-width: 780px; text-align: left;">
+                <p><strong>Purpose:</strong> Four standalone courses covering every stage of the clinical documentation workflow from intake to discharge. Each course builds audit-ready skills for the modern therapist. Together, they form the complete toolkit.</p>
+                <p style="margin-top: 1rem; color: var(--muted-text); font-size: 0.9rem;">Toolkit hub: <strong style="color: var(--deep-teal);">goldenthread.therapistresources.com</strong></p>
+            </div>
+            <p style="color: var(--muted-text); font-size: 0.85rem; margin-top: 1.5rem;">Therapist Resources by Rindie Eagle, MA, LPCC &nbsp;|&nbsp; therapistresources.com</p>
+        </div>
+
+        <!-- Slide 2: Series at a Glance -->
+        <div class="slide">
+            <h2 class="slide-header">The Series at a Glance</h2>
+            <div class="content-scroll">
+                <div class="grid-2">
+                    <div class="card teal-accent">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+                            <div class="course-num cn-teal">C1</div>
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted-text);">Course 1</div>
+                                <h3>Diagnostic Assessment</h3>
+                            </div>
+                        </div>
+                        <p style="margin-bottom:0.8rem; color:var(--muted-text); font-size:0.9rem;">The documentation workflow starts here. Initial evaluation, diagnosis selection, and clinical formulation.</p>
+                        <span class="badge badge-outline">Coming Soon</span>
+                        <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted-text);">da.therapistresources.com</p>
+                    </div>
+
+                    <div class="card purple-accent">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+                            <div class="course-num cn-purple">C2</div>
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted-text);">Course 2</div>
+                                <h3>Treatment Planning</h3>
+                            </div>
+                        </div>
+                        <p style="margin-bottom:0.8rem; color:var(--muted-text); font-size:0.9rem;">Measurable goals, clinical interventions, and medical necessity built right from session one.</p>
+                        <span class="badge badge-outline">Coming Soon</span>
+                        <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted-text);">tp.therapistresources.com</p>
+                    </div>
+
+                    <div class="card aqua-accent">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+                            <div class="course-num cn-aqua">C3</div>
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted-text);">Course 3</div>
+                                <h3>SOAP Notes</h3>
+                            </div>
+                        </div>
+                        <p style="margin-bottom:0.8rem; color:var(--muted-text); font-size:0.9rem;">Audit-ready progress notes using the S/O/I/A/P framework. The golden thread, session by session.</p>
+                        <span class="badge badge-green">Live Now &mdash; $37</span>
+                        <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted-text);">soap.therapistresources.com</p>
+                    </div>
+
+                    <div class="card lavender-accent">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+                            <div class="course-num cn-lavender">C4</div>
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted-text);">Course 4</div>
+                                <h3>Case Consults, Summaries &amp; Discharges</h3>
+                            </div>
+                        </div>
+                        <p style="margin-bottom:0.8rem; color:var(--muted-text); font-size:0.9rem;">Close cases and consult confidently. Consultation write-ups, treatment summaries, discharge documentation.</p>
+                        <span class="badge badge-outline">Coming Soon</span>
+                        <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--muted-text);">discharge.therapistresources.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: The Clinical Workflow -->
+        <div class="slide">
+            <h2 class="slide-header">The Clinical Workflow</h2>
+            <div class="content-scroll">
+                <p style="margin-bottom:1.75rem; color:var(--muted-text);">Each course maps to a stage in the clinical documentation lifecycle. Take them in any order, or build through the full toolkit from intake to discharge.</p>
+                <div class="workflow-row">
+                    <div class="workflow-step">
+                        <div class="step-num" style="color:var(--deep-teal);">C1</div>
+                        <div class="step-label">Intake</div>
+                        <h4>Diagnostic Assessment</h4>
+                        <p>Initial evaluation, diagnosis, formulation</p>
+                    </div>
+                    <div class="workflow-arrow">&#8594;</div>
+                    <div class="workflow-step">
+                        <div class="step-num" style="color:var(--rich-purple);">C2</div>
+                        <div class="step-label">Treatment</div>
+                        <h4>Treatment Planning</h4>
+                        <p>Measurable goals, interventions, medical necessity</p>
+                    </div>
+                    <div class="workflow-arrow">&#8594;</div>
+                    <div class="workflow-step">
+                        <div class="step-num" style="color:var(--light-aqua); filter: brightness(0.75);">C3</div>
+                        <div class="step-label">Ongoing</div>
+                        <h4>SOAP Notes</h4>
+                        <p>Progress notes, every session</p>
+                    </div>
+                    <div class="workflow-arrow">&#8594;</div>
+                    <div class="workflow-step">
+                        <div class="step-num" style="color:var(--soft-lavender); filter: brightness(0.75);">C4</div>
+                        <div class="step-label">Closing</div>
+                        <h4>Consults &amp; Discharges</h4>
+                        <p>Summaries, consultation notes, closing docs</p>
+                    </div>
+                </div>
+                <div class="callout-teal">
+                    <h4>The Golden Thread</h4>
+                    <p>Every course teaches the same core principle: clinical documentation tells a coherent story connecting presenting problem to diagnosis to treatment to progress to discharge. This is the golden thread, and it runs through all four courses.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: SOAP Notes (Live) -->
+        <div class="slide">
+            <h2 class="slide-header">Course 3: SOAP Notes &nbsp;<span class="badge badge-green" style="font-size:0.75rem; vertical-align:middle;">Live Now</span></h2>
+            <div class="content-scroll">
+                <div class="grid-2">
+                    <div class="card with-bar">
+                        <h3 style="margin-bottom:1rem;">What's Inside</h3>
+                        <ul class="check-list styled-list">
+                            <li>The S/O/I/A/P framework and what belongs in each section</li>
+                            <li>Medical necessity: how to demonstrate it in every note</li>
+                            <li>The golden thread connecting diagnosis to treatment to progress</li>
+                            <li>Common audit flags and how to avoid them</li>
+                            <li>Practice scenarios with model notes</li>
+                            <li>Fillable workbook for real-case practice</li>
+                            <li><strong>Bonus:</strong> AI prompts for documentation support</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="card purple-accent">
+                            <h3 style="margin-bottom:1rem;">Who It's For</h3>
+                            <ul class="purple-list styled-list">
+                                <li>Licensed therapists in insurance-based practice</li>
+                                <li>Pre-licensed clinicians building documentation habits early</li>
+                                <li>Practice owners standardizing note-writing across their team</li>
+                                <li>Supervisors who want a training-ready resource</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="margin-top:0;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                                <div>
+                                    <p style="font-size:0.8rem; color:var(--muted-text); text-transform:uppercase; letter-spacing:0.05em;">Price</p>
+                                    <p style="font-size:1.5rem; font-weight:700; color:var(--deep-teal);">$37</p>
+                                </div>
+                                <div>
+                                    <p style="font-size:0.8rem; color:var(--muted-text); text-transform:uppercase; letter-spacing:0.05em;">Coupon (50% off)</p>
+                                    <p style="font-size:1rem; font-weight:700; color:var(--rich-purple);">THERAPIST50</p>
+                                </div>
+                                <div>
+                                    <p style="font-size:0.8rem; color:var(--muted-text); text-transform:uppercase; letter-spacing:0.05em;">Enroll</p>
+                                    <p style="font-size:0.85rem; font-weight:600; color:var(--deep-teal);">soap.therapistresources.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Diagnostic Assessment -->
+        <div class="slide">
+            <h2 class="slide-header">Course 1: Diagnostic Assessment &nbsp;<span class="badge badge-outline" style="font-size:0.75rem; vertical-align:middle;">Coming Soon</span></h2>
+            <div class="content-scroll">
+                <div class="grid-2">
+                    <div class="card teal-accent">
+                        <h3 style="margin-bottom:1rem;">What It Covers</h3>
+                        <ul class="styled-list">
+                            <li>Conducting and documenting a thorough initial evaluation</li>
+                            <li>Diagnosis selection and coding (DSM-5-TR)</li>
+                            <li>Clinical formulation: tying presenting problems to diagnosis</li>
+                            <li>Writing a diagnostic summary that holds up under review</li>
+                            <li>What insurers look for in the initial assessment</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="callout-purple">
+                            <h4>Why This Matters First</h4>
+                            <p>A weak diagnostic assessment creates downstream problems in every document that follows. Course 1 builds the foundation: a solid diagnosis and formulation that makes everything else easier to justify.</p>
+                        </div>
+                        <div class="card">
+                            <p style="font-size:0.8rem; color:var(--muted-text); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem;">Access</p>
+                            <p style="font-weight:600; color:var(--deep-teal);">da.therapistresources.com</p>
+                            <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--muted-text);">First draft complete. Production coming in 2026.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Treatment Planning -->
+        <div class="slide">
+            <h2 class="slide-header">Course 2: Treatment Planning &nbsp;<span class="badge badge-outline" style="font-size:0.75rem; vertical-align:middle;">Coming Soon</span></h2>
+            <div class="content-scroll">
+                <div class="grid-2">
+                    <div class="card purple-accent">
+                        <h3 style="margin-bottom:1rem;">What It Covers</h3>
+                        <ul class="purple-list styled-list">
+                            <li>Writing measurable, time-bound treatment goals</li>
+                            <li>Linking goals directly to diagnosis (medical necessity from day one)</li>
+                            <li>Selecting and documenting clinical interventions</li>
+                            <li>Updating treatment plans as clients progress</li>
+                            <li>What reviewers look for when auditing a treatment plan</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="callout-teal">
+                            <h4>Included Resources</h4>
+                            <p>The course includes a <strong>clinical verb bank</strong> with precise language for goals and interventions, plus a fillable workbook for building treatment plans with real cases.</p>
+                        </div>
+                        <div class="card">
+                            <p style="font-size:0.8rem; color:var(--muted-text); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem;">Access</p>
+                            <p style="font-weight:600; color:var(--rich-purple);">tp.therapistresources.com</p>
+                            <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--muted-text);">Content complete. Upload and launch coming in 2026.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Case Consults, Summaries & Discharges -->
+        <div class="slide">
+            <h2 class="slide-header">Course 4: Consults, Summaries &amp; Discharges &nbsp;<span class="badge badge-outline" style="font-size:0.75rem; vertical-align:middle;">Coming Soon</span></h2>
+            <div class="content-scroll">
+                <div class="grid-2">
+                    <div class="card lavender-accent">
+                        <h3 style="margin-bottom:1.25rem;">Three Documents in One Course</h3>
+                        <div style="margin-bottom:1.1rem;">
+                            <p style="font-weight:600; color:var(--rich-purple); margin-bottom:0.35rem;">Case Consultation Write-Ups</p>
+                            <p style="font-size:0.9rem; color:var(--muted-text);">Document peer consultation in a way that demonstrates clinical judgment and risk management.</p>
+                        </div>
+                        <div style="margin-bottom:1.1rem;">
+                            <p style="font-weight:600; color:var(--rich-purple); margin-bottom:0.35rem;">Treatment Summaries</p>
+                            <p style="font-size:0.9rem; color:var(--muted-text);">Summarize the arc of treatment: what was addressed, what changed, where the client ended up.</p>
+                        </div>
+                        <div>
+                            <p style="font-weight:600; color:var(--rich-purple); margin-bottom:0.35rem;">Discharge Summaries</p>
+                            <p style="font-size:0.9rem; color:var(--muted-text);">Close the chart cleanly and compliantly. Discharge criteria, aftercare plan, and final clinical picture.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="callout-purple">
+                            <h4>Why This Closes the Series</h4>
+                            <p>Most training stops at progress notes. Course 4 covers the documents therapists write least often but struggle with most: consultation notes, treatment summaries, and discharges. Completing this course means every document in a client's chart is covered.</p>
+                        </div>
+                        <div class="card">
+                            <p style="font-size:0.8rem; color:var(--muted-text); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem;">Access</p>
+                            <p style="font-weight:600; color:var(--deep-teal);">discharge.therapistresources.com</p>
+                            <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--muted-text);">Content complete. Launch coming in 2026.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Complete Toolkit Summary Table -->
+        <div class="slide">
+            <h2 class="slide-header">The Complete Toolkit</h2>
+            <div class="content-scroll">
+                <p style="margin-bottom:1.5rem; color:var(--muted-text);">What you get across all four courses.</p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Documents Covered</th>
+                                <th>Core Skill</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>C1 &mdash; Diagnostic Assessment</strong></td>
+                                <td>Initial evaluation, diagnostic summary</td>
+                                <td>Diagnosis + clinical formulation</td>
+                                <td><span class="badge badge-outline">Coming Soon</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>C2 &mdash; Treatment Planning</strong></td>
+                                <td>Treatment plan, goal updates</td>
+                                <td>Measurable goals + medical necessity</td>
+                                <td><span class="badge badge-outline">Coming Soon</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>C3 &mdash; SOAP Notes</strong></td>
+                                <td>Progress notes (every session)</td>
+                                <td>S/O/I/A/P + golden thread</td>
+                                <td><span class="badge badge-green">Live &mdash; $37</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>C4 &mdash; Consults &amp; Discharges</strong></td>
+                                <td>Consultation notes, treatment summaries, discharge summaries</td>
+                                <td>Case closure + documentation</td>
+                                <td><span class="badge badge-outline">Coming Soon</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout-teal" style="margin-top:1.75rem;">
+                    <h4>Who This Series Is For</h4>
+                    <p>Licensed therapists in insurance-based practice, pre-licensed clinicians building solid habits, supervisors who want a training-ready framework, and practice owners who want consistent documentation across their team.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Find the Full Series -->
+        <div class="slide">
+            <h2 class="slide-header">Find the Full Series</h2>
+            <div class="content-scroll">
+                <div class="grid-2">
+                    <div class="card with-bar">
+                        <h3 style="margin-bottom:1.25rem;">Course Subdomains</h3>
+                        <ul class="styled-list">
+                            <li><strong>Hub:</strong> <span class="hl-teal">goldenthread.therapistresources.com</span></li>
+                            <li><strong>C1 Diagnostic Assessment:</strong> <span class="hl-teal">da.therapistresources.com</span></li>
+                            <li><strong>C2 Treatment Planning:</strong> <span class="hl-purple">tp.therapistresources.com</span></li>
+                            <li><strong>C3 SOAP Notes:</strong> <span class="hl-teal">soap.therapistresources.com</span> &nbsp;<span class="badge badge-green" style="font-size:0.7rem;">Live</span></li>
+                            <li><strong>C4 Discharges:</strong> <span class="hl-purple">discharge.therapistresources.com</span></li>
+                        </ul>
+                    </div>
+                    <div class="card purple-accent">
+                        <h3 style="margin-bottom:1.25rem;">For Practice Owners &amp; Supervisors</h3>
+                        <p style="margin-bottom:1rem; color:var(--muted-text); font-size:0.9rem;">Each course can be assigned individually or used as a complete onboarding documentation curriculum for new clinicians.</p>
+                        <ul class="check-list styled-list">
+                            <li>Standardize note-writing across your team</li>
+                            <li>Reduce supervision time spent on documentation basics</li>
+                            <li>Give supervisees a self-paced resource they can reference anytime</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="margin-top:1.5rem; padding:1.25rem; background:var(--bg-wash); border-radius:var(--border-radius); text-align:center;">
+                    <p style="font-size:0.85rem; color:var(--muted-text); line-height:1.7;">
+                        Therapist Resources by Rindie Eagle, MA, LPCC &nbsp;|&nbsp; therapistresources.com<br>
+                        <span style="font-size:0.75rem;">Therapist Resources provides educational content only, not medical advice. This material is not a substitute for professional help. No provider-client relationship is created through use of these materials.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /slides-container -->
+
+    <div class="nav-controls">
+        <button class="btn" id="prevBtn" onclick="changeSlide(-1)" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Prev
+        </button>
+        <span class="counter" id="slideCounter">1 / 9</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="changeSlide(1)">
+            Next
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        function changeSlideTo(index) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            updateUI();
+        }
+
+        function changeSlide(direction) {
+            const next = currentSlide + direction;
+            if (next < 0 || next >= totalSlides) return;
+            changeSlideTo(next);
+        }
+
+        function updateUI() {
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            const fab = document.getElementById('homeFab');
+            currentSlide > 0 ? fab.classList.add('visible') : fab.classList.remove('visible');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+            if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>

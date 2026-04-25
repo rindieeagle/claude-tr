@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Therapist Resources — Design Tokens
+   Source of truth: tr-brand-guide-v2.0.pdf (April 2026)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* ----- Core brand colors ----- */
+  --tr-deep-teal:       #1B4D5C;
+  --tr-deep-teal-700:   #153e4a;
+  --tr-deep-teal-900:   #0f2f38;
+  --tr-rich-purple:     #7B6BA3;
+  --tr-rich-purple-700: #635490;
+  --tr-light-aqua:      #7EC8D9;
+  --tr-soft-lavender:   #B8A9C9;
+
+  /* ----- Surfaces / neutrals (low chroma, warm-cool neutral) ----- */
+  --tr-page:            #f5f8f9;  /* default page bg */
+  --tr-wash:            #e8f4f7;  /* subtle teal wash */
+  --tr-card:            #dceef3;  /* tinted card surface (used in series overview) */
+  --tr-glass:           #EEF7FA;  /* glass overlay base */
+  --tr-white:           #FFFFFF;
+
+  /* ----- Text ----- */
+  --tr-text-deep:       #1A202C;
+  --tr-text-muted:      #718096;
+  --tr-text-on-dark:    #ffffff;
+
+  /* ----- Semantic ----- */
+  --tr-success:         #2ebdaa;  /* success-green from product CSS */
+  --tr-divider:         rgba(27, 77, 92, 0.12);
+  --tr-divider-soft:    rgba(27, 77, 92, 0.06);
+
+  /* ----- Signature gradient (teal → purple → aqua) ----- */
+  --tr-gradient-sig:
+    linear-gradient(90deg, #1B4D5C 0%, #7B6BA3 50%, #7EC8D9 100%);
+  /* Soft hero gradient — teal-to-lavender, low opacity */
+  --tr-gradient-hero:
+    linear-gradient(135deg, rgba(126, 200, 217, 0.35) 0%, rgba(184, 169, 201, 0.35) 100%);
+  --tr-gradient-glass-veil:
+    linear-gradient(180deg, rgba(238,247,250,0.9) 0%, rgba(238,247,250,0.4) 100%);
+
+  /* ----- Shadows (always tinted with deep-teal, never neutral grey) ----- */
+  --tr-shadow-soft:     0 8px 32px rgba(27, 77, 92, 0.08);
+  --tr-shadow-elevated: 0 12px 48px rgba(27, 77, 92, 0.12);
+  --tr-shadow-press:    0 2px 6px rgba(27, 77, 92, 0.10);
+  --tr-shadow-button:   0 4px 10px rgba(27, 77, 92, 0.20);
+  --tr-shadow-purple:   0 4px 10px rgba(123, 107, 163, 0.30);
+
+  /* ----- Radii ----- */
+  --tr-radius-sm:   4px;   /* tight UI bits */
+  --tr-radius-md:   8px;   /* primary buttons */
+  --tr-radius-lg:   16px;  /* cards, callouts */
+  --tr-radius-xl:   24px;  /* hero panels */
+  --tr-radius-pill: 999px; /* pills, badges, secondary buttons */
+
+  /* ----- Spacing scale (4px base) ----- */
+  --tr-space-0:  0;
+  --tr-space-1:  4px;
+  --tr-space-2:  8px;
+  --tr-space-3:  12px;
+  --tr-space-4:  16px;
+  --tr-space-5:  24px;
+  --tr-space-6:  32px;
+  --tr-space-7:  48px;
+  --tr-space-8:  64px;
+  --tr-space-9:  96px;
+
+  /* ----- Glassmorphism ----- */
+  --tr-glass-bg:        rgba(255, 255, 255, 0.70);
+  --tr-glass-border:    1px solid rgba(255, 255, 255, 0.30);
+  --tr-glass-blur:      blur(20px);
+
+  /* ----- Motion ----- */
+  --tr-ease:        cubic-bezier(0.25, 1, 0.5, 1);
+  --tr-ease-soft:   cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tr-dur-fast:    150ms;
+  --tr-dur-base:    250ms;
+  --tr-dur-slow:    400ms;
+
+  /* ----- Type stack ----- */
+  --tr-font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tr-font-mono:
+    ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+
+  /* ----- Type scale (per brand guide) ----- */
+  --tr-fs-display:  56px;   /* range 48–64 */
+  --tr-fs-h1:       36px;   /* range 32–40 */
+  --tr-fs-h2:       26px;   /* range 24–28 */
+  --tr-fs-h3:       21px;   /* range 20–22 */
+  --tr-fs-body:     17px;   /* range 16–18 */
+  --tr-fs-small:    15px;
+  --tr-fs-caption:  14px;
+
+  --tr-lh-tight:    1.15;
+  --tr-lh-snug:     1.3;
+  --tr-lh-normal:   1.6;
+
+  --tr-fw-regular:  400;
+  --tr-fw-medium:   500;
+  --tr-fw-semibold: 600;
+  --tr-fw-bold:     700;
+  --tr-fw-black:    800;
+
+  --tr-tracking-tight: -0.02em;
+  --tr-tracking-wide:  0.07em;   /* eyebrows / step labels */
+}
+
+/* ==========================================================================
+   Base type semantics — use as utility classes or as a pattern reference.
+   ========================================================================== */
+
+.tr-display {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-fs-display);
+  font-weight: var(--tr-fw-bold);
+  line-height: var(--tr-lh-tight);
+  letter-spacing: var(--tr-tracking-tight);
+  color: var(--tr-deep-teal);
+}
+
+.tr-h1 {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-fs-h1);
+  font-weight: var(--tr-fw-bold);
+  line-height: var(--tr-lh-tight);
+  letter-spacing: var(--tr-tracking-tight);
+  color: var(--tr-deep-teal);
+}
+
+.tr-h2 {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-fs-h2);
+  font-weight: var(--tr-fw-bold);
+  line-height: var(--tr-lh-snug);
+  color: var(--tr-rich-purple);
+}
+
+.tr-h3 {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-fs-h3);
+  font-weight: var(--tr-fw-semibold);
+  line-height: var(--tr-lh-snug);
+  color: var(--tr-rich-purple);
+}
+
+.tr-body {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-fs-body);
+  font-weight: var(--tr-fw-regular);
+  line-height: var(--tr-lh-normal);
+  color: var(--tr-text-deep);
+}
+
+.tr-small {
+  font-size: var(--tr-fs-small);
+  color: var(--tr-text-deep);
+  line-height: var(--tr-lh-normal);
+}
+
+.tr-caption {
+  font-family: var(--tr-font-sans);
+  font-size: var(--tr-fs-caption);
+  font-weight: var(--tr-fw-regular);
+  color: var(--tr-text-muted);
+  line-height: var(--tr-lh-normal);
+}
+
+.tr-eyebrow {
+  font-family: var(--tr-font-sans);
+  font-size: 12px;
+  font-weight: var(--tr-fw-semibold);
+  letter-spacing: var(--tr-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tr-text-muted);
+}
+
+/* Body baseline */
+.tr-root {
+  font-family: var(--tr-font-sans);
+  color: var(--tr-text-deep);
+  background: var(--tr-page);
+  font-size: var(--tr-fs-body);
+  line-height: var(--tr-lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

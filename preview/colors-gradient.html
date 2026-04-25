@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 24px; }
+.bar {
+  height: 56px; border-radius: 12px;
+  background: linear-gradient(90deg, #1B4D5C 0%, #7B6BA3 50%, #7EC8D9 100%);
+  position: relative; box-shadow: 0 8px 24px rgba(27,77,92,0.18);
+}
+.stops { display: flex; justify-content: space-between; margin-top: 14px; }
+.stop { text-align: center; }
+.stop .dot { width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 6px; box-shadow: 0 4px 8px rgba(27,77,92,0.15); }
+.stop .name { font-weight: 600; font-size: 12px; }
+.stop .hex { font-family: var(--tr-font-mono); font-size: 10px; color: var(--tr-text-muted); }
+.usage { margin-top: 18px; font-size: 11px; color: var(--tr-text-muted); }
+.usage code { font-family: var(--tr-font-mono); color: var(--tr-deep-teal); background: var(--tr-wash); padding: 2px 6px; border-radius: 4px; }
+.thinbar { height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, #1B4D5C 0%, #7B6BA3 50%, #7EC8D9 100%);
+  margin-top: 14px;
+}
+</style></head>
+<body>
+  <div class="label" style="margin-bottom:10px;">Signature Gradient</div>
+  <div class="bar"></div>
+  <div class="stops">
+    <div class="stop"><div class="dot" style="background:#1B4D5C;"></div><div class="name">Deep Teal</div><div class="hex">#1B4D5C · 0%</div></div>
+    <div class="stop"><div class="dot" style="background:#7B6BA3;"></div><div class="name">Rich Purple</div><div class="hex">#7B6BA3 · 50%</div></div>
+    <div class="stop"><div class="dot" style="background:#7EC8D9;"></div><div class="name">Light Aqua</div><div class="hex">#7EC8D9 · 100%</div></div>
+  </div>
+  <div class="thinbar"></div>
+  <div class="usage">Used as a 4px signature bar across page chrome and on top of hero cards (<code>.with-bar</code>).</div>
+</body></html>

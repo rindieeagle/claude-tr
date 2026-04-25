@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 22px; font-family: 'Inter', sans-serif; }
+.workflow { display: flex; gap: 0; align-items: stretch; }
+.step { flex: 1; background: #fff; border-radius: 12px; padding: 12px 8px; text-align: center;
+  border: 1px solid rgba(27,77,92,0.10); box-shadow: 0 8px 32px rgba(27,77,92,0.08); }
+.step .num { font-size: 18px; font-weight: 700; }
+.c1 .num { color: #1B4D5C; }
+.c2 .num { color: #7B6BA3; }
+.c3 .num { color: #5BAEC0; }
+.c4 .num { color: #9B89B0; }
+.lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: #718096; margin: 2px 0; }
+.step h4 { font-size: 11px; font-weight: 600; color: #1A202C; margin-bottom: 2px; }
+.step p { font-size: 10px; color: #718096; }
+.arrow { display: flex; align-items: center; padding: 0 4px; color: #7EC8D9; font-size: 14px; }
+</style></head>
+<body>
+  <div class="label" style="margin-bottom:12px;">Workflow row · pattern used across course pages</div>
+  <div class="workflow">
+    <div class="step c1"><div class="num">C1</div><div class="lbl">Intake</div><h4>Diagnostic Assessment</h4><p>Initial evaluation</p></div>
+    <div class="arrow">→</div>
+    <div class="step c2"><div class="num">C2</div><div class="lbl">Treatment</div><h4>Treatment Planning</h4><p>Measurable goals</p></div>
+    <div class="arrow">→</div>
+    <div class="step c3"><div class="num">C3</div><div class="lbl">Ongoing</div><h4>SOAP Notes</h4><p>Progress notes</p></div>
+    <div class="arrow">→</div>
+    <div class="step c4"><div class="num">C4</div><div class="lbl">Closing</div><h4>Discharges</h4><p>Final docs</p></div>
+  </div>
+</body></html>

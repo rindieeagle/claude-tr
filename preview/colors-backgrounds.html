@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 20px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tile {
+  border-radius: 12px;
+  height: 130px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--tr-divider-soft);
+  display: flex; align-items: flex-end; padding: 14px;
+}
+.tile .meta { color: var(--tr-text-deep); }
+.tile .meta .name { font-weight: 600; font-size: 13px; }
+.tile .meta .hex { font-family: var(--tr-font-mono); font-size: 11px; color: var(--tr-text-muted); }
+</style></head>
+<body>
+  <div class="label" style="margin-bottom:10px;">Hero Backgrounds · gradient at 20–30% opacity</div>
+  <div class="row">
+    <div class="tile" style="background: linear-gradient(135deg, rgba(126,200,217,0.45), rgba(184,169,201,0.45)), #fff;">
+      <div class="meta"><div class="name">Aqua → Lavender</div><div class="hex">soft hero gradient</div></div>
+    </div>
+    <div class="tile" style="background: linear-gradient(135deg, rgba(27,77,92,0.85), rgba(123,107,163,0.75));">
+      <div class="meta" style="color:#fff;"><div class="name" style="color:#fff;">Teal → Purple</div><div class="hex" style="color:rgba(255,255,255,0.8);">deep band, 85%</div></div>
+    </div>
+    <div class="tile" style="background: #1B4D5C;">
+      <div class="meta" style="color:#fff;"><div class="name" style="color:#fff;">Deep Teal solid</div><div class="hex" style="color:rgba(255,255,255,0.8);">emphasis section</div></div>
+    </div>
+    <div class="tile" style="background: var(--tr-wash);">
+      <div class="meta"><div class="name">Wash</div><div class="hex">subtle teal #e8f4f7</div></div>
+    </div>
+  </div>
+</body></html>

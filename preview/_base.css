@@ -1,0 +1,45 @@
+/* Shared baseline for all preview cards.
+   Each card is rendered inside its own iframe at ~700px wide.
+   Cards should be self-contained and minimal · no titles or framing chrome. */
+
+@import url("../colors_and_type.css");
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--tr-font-sans);
+  color: var(--tr-text-deep);
+  background: var(--tr-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  padding: 20px;
+  line-height: 1.4;
+}
+
+.row { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+
+.swatch {
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 96px;
+  border: 1px solid var(--tr-divider-soft);
+  position: relative;
+  overflow: hidden;
+}
+.swatch .name { font-weight: 600; font-size: 14px; }
+.swatch .hex { font-family: var(--tr-font-mono); font-size: 12px; opacity: 0.85; }
+
+.label { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tr-text-muted); font-weight: 600; }
+.mono { font-family: var(--tr-font-mono); font-size: 12px; color: var(--tr-text-muted); }
+
+.tile-grid {
+  display: grid;
+  gap: 10px;
+}

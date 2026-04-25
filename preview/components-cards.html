@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 22px; background: var(--tr-page); font-family: 'Inter', sans-serif; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card {
+  background: #dceef3; border-radius: 16px; padding: 18px;
+  border: 1px solid rgba(27,77,92,0.10); box-shadow: 0 8px 32px rgba(27,77,92,0.08);
+  position: relative; overflow: hidden;
+}
+.card.with-bar::before { content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg,#1B4D5C,#7B6BA3,#7EC8D9); }
+.card.teal     { border-left: 4px solid #1B4D5C; }
+.card.purple   { border-left: 4px solid #7B6BA3; }
+.card.aqua     { border-left: 4px solid #7EC8D9; }
+.card.lavender { border-left: 4px solid #B8A9C9; }
+.card h4 { font-size: 15px; font-weight: 700; color: #1A202C; margin-bottom: 4px; }
+.card p { font-size: 12px; color: #718096; line-height: 1.5; }
+.tag { font-family: var(--tr-font-mono); font-size: 10px; color: var(--tr-text-muted); margin-bottom: 6px; display: block; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="card teal"><span class="tag">.teal-accent</span><h4>Diagnostic Assessment</h4><p>Initial evaluation, diagnosis, formulation.</p></div>
+    <div class="card purple"><span class="tag">.purple-accent</span><h4>Treatment Planning</h4><p>Measurable goals tied to medical necessity.</p></div>
+    <div class="card aqua"><span class="tag">.aqua-accent</span><h4>SOAP Notes</h4><p>Audit-ready progress notes, every session.</p></div>
+    <div class="card lavender"><span class="tag">.lavender-accent</span><h4>Discharges</h4><p>Close cases cleanly and compliantly.</p></div>
+    <div class="card with-bar" style="grid-column: 1 / -1;"><span class="tag">.with-bar · signature gradient strip</span><h4>Hub: goldenthread.therapistresources.com</h4><p>Top accent identifies the highest-level surface.</p></div>
+  </div>
+</body></html>

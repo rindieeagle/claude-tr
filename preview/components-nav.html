@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 0; font-family: 'Inter', sans-serif; }
+.bar { height: 4px; background: linear-gradient(90deg,#1B4D5C,#7B6BA3,#7EC8D9); }
+.progress { height: 4px; background: #e8f4f7; }
+.progress > span { display: block; height: 100%; width: 38%; background: #1B4D5C; box-shadow: 0 0 8px rgba(27,77,92,0.4); }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 26px; background: rgba(245,248,249,0.95); backdrop-filter: blur(12px); border-top: 1px solid rgba(27,77,92,0.12); }
+.btn { font-family: 'Inter'; font-weight: 600; font-size: 13px; padding: 8px 18px; border-radius: 999px; border: 2px solid #1B4D5C; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: #1B4D5C; color: #fff; box-shadow: 0 4px 10px rgba(27,77,92,0.20); }
+.btn.ghost { background: transparent; color: #1B4D5C; }
+.counter { color: #1B4D5C; font-weight: 600; font-size: 13px; letter-spacing: 1px; }
+.tag { font-family: var(--tr-font-mono); font-size: 10px; color: var(--tr-text-muted); padding: 14px 26px 4px; }
+</style></head>
+<body>
+  <div class="bar"></div>
+  <div class="progress"><span></span></div>
+  <div class="tag">signature bar (4px) + progress bar (4px) + nav controls</div>
+  <div class="nav">
+    <button class="btn ghost">‹ Prev</button>
+    <span class="counter">3 / 9</span>
+    <button class="btn primary">Next ›</button>
+  </div>
+</body></html>

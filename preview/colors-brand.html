@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.swatch { min-height: 130px; }
+.swatch .name { color: var(--tr-text-deep); }
+.swatch.light .name, .swatch.light .hex { color: var(--tr-text-deep); }
+.swatch.dark .name, .swatch.dark .hex { color: #fff; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="swatch dark" style="background:#1B4D5C;">
+      <div><div class="label" style="color:rgba(255,255,255,0.7);">Primary</div></div>
+      <div><div class="name">Deep Teal</div><div class="hex">#1B4D5C</div></div>
+    </div>
+    <div class="swatch dark" style="background:#7B6BA3;">
+      <div><div class="label" style="color:rgba(255,255,255,0.7);">Primary</div></div>
+      <div><div class="name">Rich Purple</div><div class="hex">#7B6BA3</div></div>
+    </div>
+    <div class="swatch light" style="background:#7EC8D9;">
+      <div><div class="label">Accent</div></div>
+      <div><div class="name">Light Aqua</div><div class="hex">#7EC8D9</div></div>
+    </div>
+    <div class="swatch light" style="background:#B8A9C9;">
+      <div><div class="label">Accent</div></div>
+      <div><div class="name">Soft Lavender</div><div class="hex">#B8A9C9</div></div>
+    </div>
+  </div>
+</body></html>

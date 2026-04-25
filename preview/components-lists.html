@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 20px; font-family: 'Inter', sans-serif; }
+ul { list-style: none; padding-left: 0; }
+li { position: relative; padding-left: 24px; margin-bottom: 8px; font-size: 14px; color: #1A202C; line-height: 1.5; }
+li::before { position: absolute; left: 0; font-weight: bold; }
+ul.arrow li::before { content: '→'; color: #1B4D5C; }
+ul.purple li::before { content: '→'; color: #7B6BA3; }
+ul.check li::before { content: '✓'; color: #2ebdaa; }
+.col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.tag { font-family: var(--tr-font-mono); font-size: 10px; color: var(--tr-text-muted); margin-bottom: 8px; display: block; }
+</style></head>
+<body>
+  <div class="col">
+    <div>
+      <span class="tag">.styled-list (teal →)</span>
+      <ul class="arrow"><li>Diagnostic summary</li><li>Treatment plan</li><li>Progress notes</li></ul>
+    </div>
+    <div>
+      <span class="tag">.purple-list (purple →)</span>
+      <ul class="purple"><li>Measurable goals</li><li>Clinical interventions</li><li>Goal updates</li></ul>
+    </div>
+    <div>
+      <span class="tag">.check-list (green ✓)</span>
+      <ul class="check"><li>Audit-ready</li><li>Insurance friendly</li><li>Plain English</li></ul>
+    </div>
+  </div>
+</body></html>

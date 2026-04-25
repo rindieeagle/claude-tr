@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 22px; font-family: 'Inter', sans-serif; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: #1A202C; margin-bottom: 6px; }
+.field input, .field select, .field textarea {
+  width: 100%; font-family: 'Inter', sans-serif; font-size: 14px; color: #1A202C;
+  padding: 10px 14px; border: 1px solid rgba(27,77,92,0.20);
+  border-radius: 8px; background: #fff; outline: none;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.field input:focus { border-color: #1B4D5C; box-shadow: 0 0 0 3px rgba(27,77,92,0.12); }
+.field.error input { border-color: #B8657F; box-shadow: 0 0 0 3px rgba(184,101,127,0.12); }
+.help { font-size: 11px; color: #718096; margin-top: 4px; }
+.err { font-size: 11px; color: #B8657F; margin-top: 4px; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="field"><label>Email</label><input type="email" value="rindie@therapistresources.com" /><div class="help">We send one newsletter a week.</div></div>
+    <div class="field"><label>License type</label><select><option>LPCC</option><option>LCSW</option><option>LMFT</option></select></div>
+    <div class="field error"><label>Coupon code</label><input type="text" value="THERAPIST60" /><div class="err">Code not recognized. Try THERAPIST50.</div></div>
+    <div class="field"><label>Notes</label><textarea rows="2" placeholder="Anything you want to add"></textarea></div>
+  </div>
+</body></html>

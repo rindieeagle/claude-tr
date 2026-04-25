@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 22px; font-family: 'Inter', sans-serif; }
+.do, .dont { padding: 14px 16px; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--tr-divider-soft); }
+.do { background: rgba(46,189,170,0.06); border-left: 4px solid #2ebdaa; }
+.dont { background: rgba(123,107,163,0.06); border-left: 4px solid #7B6BA3; }
+.tag { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+.tag.ok { color: #2ebdaa; }
+.tag.no { color: #7B6BA3; }
+.q { font-size: 15px; color: var(--tr-text-deep); line-height: 1.5; }
+.cap { font-size: 12px; color: var(--tr-text-muted); margin-top: 6px; font-style: italic; }
+</style></head>
+<body>
+  <div class="do">
+    <div class="tag ok">Voice match</div>
+    <div class="q">"Most of the therapists I talk to have more ideas than time. A course they keep meaning to build. A handout they rewrite every third session."</div>
+    <div class="cap">First person, observation first, no credential setup.</div>
+  </div>
+  <div class="dont">
+    <div class="tag no">Not the voice</div>
+    <div class="q">"In the realm of therapeutic practice, AI tools are transforming how clinicians approach documentation. It's not just convenience. It's a game-changer."</div>
+    <div class="cap">"In the realm of," banned verb "transforming," contrast-flip, banned word "game-changer."</div>
+  </div>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+body { padding: 22px; font-family: 'Inter', sans-serif; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.btn {
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px;
+  padding: 10px 22px; border-radius: 8px; border: 2px solid transparent;
+  cursor: pointer; transition: all 250ms cubic-bezier(0.25,1,0.5,1);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.primary { background: #1B4D5C; color: #fff; box-shadow: 0 4px 10px rgba(27,77,92,0.20); border-color: #1B4D5C; }
+.primary.hover { background: #153e4a; border-color: #153e4a; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,77,92,0.40); }
+.primary.press { background: #0f2f38; transform: translateY(1px); box-shadow: 0 2px 6px rgba(27,77,92,0.30); }
+.outline { background: transparent; color: #1B4D5C; border: 2px solid #1B4D5C; padding: 8px 20px; }
+.outline.hover { background: #1B4D5C; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(27,77,92,0.25); }
+.secondary { background: rgba(123,107,163,0.10); color: #7B6BA3; border-radius: 8px; padding: 10px 22px; }
+.pill { border-radius: 999px; }
+.tag { font-family: var(--tr-font-mono); font-size: 10px; color: var(--tr-text-muted); margin-right: 8px; }
+</style></head>
+<body>
+  <div class="label" style="margin-bottom:10px;">Buttons</div>
+  <div class="row">
+    <span class="tag">primary</span>
+    <button class="btn primary">Enroll Now</button>
+    <button class="btn primary hover">Enroll Now</button>
+    <button class="btn primary press">Enroll Now</button>
+  </div>
+  <div class="row">
+    <span class="tag">outline</span>
+    <button class="btn outline">Learn More</button>
+    <button class="btn outline hover">Learn More</button>
+  </div>
+  <div class="row">
+    <span class="tag">secondary</span>
+    <button class="btn secondary">View Course</button>
+    <span class="tag" style="margin-left:14px;">pill</span>
+    <button class="btn primary pill">Get the toolkit</button>
+  </div>
+</body></html>
